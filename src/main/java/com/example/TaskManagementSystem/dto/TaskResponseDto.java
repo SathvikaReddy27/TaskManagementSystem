@@ -6,6 +6,7 @@ import java.time.LocalDate;
 
 @Data
 public class TaskResponseDto {
+    private Long id;
     private String taskId;
     private String taskName;
     private String status;

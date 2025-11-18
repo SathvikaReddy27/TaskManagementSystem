@@ -1,6 +1,7 @@
 package com.example.TaskManagementSystem.controllers;
 
 import com.example.TaskManagementSystem.dto.AuthRequest;
+import com.example.TaskManagementSystem.dto.UserResponseDto;
 import com.example.TaskManagementSystem.models.Role;
 import com.example.TaskManagementSystem.models.Users;
 import com.example.TaskManagementSystem.repositories.UserRepo;
@@ -86,7 +87,7 @@ public class UserController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Users>> getUsers(){
+    public ResponseEntity<List<UserResponseDto>> getUsers(){
         return new ResponseEntity<>(userService.getUsers(),HttpStatus.OK);
     }
 }

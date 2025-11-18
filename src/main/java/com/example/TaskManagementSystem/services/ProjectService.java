@@ -30,17 +30,21 @@ public class ProjectService {
 
     public void addProject(ProjectDto projectDto) {
         Project project = projectMapper.dtoToProject(projectDto);
-        if(project.getTasks()!=null){
-            for(Task task : project.getTasks()){
+        List<Task> tasks = new ArrayList<>();
+        if(projectDto.getTasks()!=null){
+            for(TaskDto taskDto : projectDto.getTasks()) {
+                Task task = taskMapper.dtoToTask(taskDto);
                 task.setProject(project);
-                if(task.getAssignedUsers()!=null){
-                    Users user = userRepo.findByEmployeeId(task.getAssignedUsers().getEmployeeId());
+                if (taskDto.getEmployeeId() != null) {
+                    Users user = userRepo.findByEmployeeId(taskDto.getEmployeeId());
                     if (user != null) {
                         task.setAssignedUsers(user);
                     }
                 }
+                tasks.add(task);
             }
         }
+        project.setTasks(tasks);
         projectRepo.save(project);
     }
 

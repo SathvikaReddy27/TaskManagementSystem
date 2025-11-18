@@ -1,5 +1,7 @@
 package com.example.TaskManagementSystem.services;
 
+import com.example.TaskManagementSystem.dto.UserMapper;
+import com.example.TaskManagementSystem.dto.UserResponseDto;
 import com.example.TaskManagementSystem.models.Role;
 import com.example.TaskManagementSystem.models.Users;
 import com.example.TaskManagementSystem.repositories.UserRepo;
@@ -17,6 +19,9 @@ public class UserService {
     @Autowired
     private UserRepo userRepo;
 
+    @Autowired
+    private UserMapper userMapper;
+
     public void registerUser(Users users) {
         if(userRepo.findByEmployeeId(users.getEmployeeId()) != null){
             throw new RuntimeException("Employee Id already exists");
@@ -26,8 +31,10 @@ public class UserService {
         userRepo.save(users);
     }
 
-    public List<Users> getUsers() {
-        return userRepo.findAll();
+    public List<UserResponseDto> getUsers() {
+        return userRepo.findAll().stream().map(
+                users -> userMapper.userToDto(users)).toList();
+//        return userRepo.findAll();
     }
 
     public Users getUserById(Long id) {

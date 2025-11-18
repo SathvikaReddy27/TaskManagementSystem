@@ -39,8 +39,8 @@ public class TaskService {
         task.setAssignedUsers(user);
         task.setProject(project);
 
-        user.getTasks().add(task);
-        project.getTasks().add(task);
+//        user.getTasks().add(task);
+//        project.getTasks().add(task);
 
         taskRepo.save(task);
     }
